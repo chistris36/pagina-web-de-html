@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaDev | Portafolio Creativo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fondo:'#0b0f1a',
+            superficie:'#111827',
+            primario:'#6366f1',
+            secundario:'#22c55e',
+            suave:'#9ca3af'
+          },
+          fontFamily: {
+            titulo:['Syne','sans-serif'],
+            codigo:['Space Mono','monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html{scroll-behavior:smooth}
+    body{font-family:'Space Mono',monospace}
+    h1,h2,h3{font-family:'Syne',sans-serif}
+
+    .fade{opacity:0;transform:translateY(40px);transition:0.7s}
+    .fade.show{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+
+<body class="bg-fondo text-white">
+
+<!-- NAVBAR -->
+<nav class="fixed w-full bg-fondo/80 backdrop-blur border-b border-white/10 z-50">
+  <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+    <h1 class="font-titulo font-bold text-primario text-lg">NovaDev</h1>
+    <div class="flex gap-6 text-sm">
+      <a href="#sobre" class="hover:text-primario">Sobre mí</a>
+      <a href="#proyectos" class="hover:text-primario">Proyectos</a>
+      <a href="#contacto" class="hover:text-primario">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="min-h-screen flex flex-col justify-center items-center text-center px-6">
+  <h1 class="text-6xl md:text-7xl font-extrabold mb-4">
+    Diseño & Código
+  </h1>
+  <p class="text-suave mb-6">Creo experiencias web modernas e interactivas</p>
+
+  <div class="flex gap-4">
+    <a href="#proyectos" class="bg-primario px-6 py-3 rounded font-bold hover:scale-105 transition">
+      Ver proyectos
+    </a>
+    <a href="#contacto" class="border border-primario px-6 py-3 rounded hover:bg-primario transition">
+      Contacto
+    </a>
+  </div>
+</header>
+
+<!-- SOBRE -->
+<section id="sobre" class="py-20 px-6 max-w-4xl mx-auto fade">
+  <h2 class="text-4xl font-bold mb-4">Sobre mí</h2>
+  <p class="text-suave leading-relaxed">
+    Soy un desarrollador creativo enfocado en diseño web moderno, animaciones y experiencias interactivas. Me gusta construir páginas que no solo funcionen, sino que también impresionen.
+  </p>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="py-20 px-6 bg-superficie">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold mb-10">Proyectos</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="bg-fondo p-6 rounded-xl hover:scale-105 hover:shadow-lg hover:shadow-primario/20 transition fade">
+        <div class="text-4xl mb-3">🎨</div>
+        <h3 class="font-bold mb-2">Diseño UI</h3>
+        <p class="text-suave text-sm">Interfaces modernas con estilo profesional.</p>
+      </div>
+
+      <div class="bg-fondo p-6 rounded-xl hover:scale-105 hover:shadow-lg hover:shadow-secundario/20 transition fade">
+        <div class="text-4xl mb-3">💻</div>
+        <h3 class="font-bold mb-2">Web App</h3>
+        <p class="text-suave text-sm">Aplicaciones interactivas con JavaScript.</p>
+      </div>
+
+      <div class="bg-fondo p-6 rounded-xl hover:scale-105 hover:shadow-lg hover:shadow-purple-500/20 transition fade">
+        <div class="text-4xl mb-3">🚀</div>
+        <h3 class="font-bold mb-2">Animaciones</h3>
+        <p class="text-suave text-sm">Efectos visuales con impacto.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-20 px-6 text-center fade">
+  <h2 class="text-4xl font-bold mb-4">Trabajemos juntos</h2>
+  <p class="text-suave mb-6">Disponible para proyectos o colaboraciones</p>
+  <button class="bg-secundario text-black px-6 py-3 rounded font-bold opacity-70 cursor-not-allowed">
+    Enviar mensaje 
+  </button>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 text-suave text-sm border-t border-white/10">
+  © 2026 NovaDev - Portafolio Creativo
+</footer>
+
+<script>
+  const fades = document.querySelectorAll('.fade');
+  window.addEventListener('scroll', () => {
+    fades.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if(top < window.innerHeight - 50){
+        el.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
